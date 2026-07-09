@@ -1,0 +1,5 @@
+.trace-step { border-left: 3px solid #6366F1; padding-left: 10px; }
+.trace-step.phase-route { border-color: #8B5CF6; }
+.trace-step.phase-search { border-color: #10B981; }
+.trace-step.phase-fetch { border-color: #F59E0B; }
+.trace-step.phase-answer { border-color: #6366F1; }

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResearchAssistantTrace",
+  "description": "Multi-agent research assistant execution trace",
+  "type": "object",
+  "required": ["session_id", "user_query", "trace", "success"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "user_query": { "type": "string" },
+    "success": { "type": "boolean" },
+    "search_rounds": { "type": "integer" },
+    "tool_call_count": { "type": "integer" },
+    "trace": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step_index", "agent_name", "phase", "summary"],
+        "properties": {
+          "step_index": { "type": "integer" },
+          "agent_name": { "type": "string" },
+          "phase": { "type": "string" },
+          "summary": { "type": "string" },
+          "detail": { "type": "object" },
+          "duration_ms": { "type": "integer" },
+          "timestamp": { "type": "string" }
+        }
+      }
+    },
+    "harness_violations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
